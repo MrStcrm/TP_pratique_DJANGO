@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+{% block content %}
+   <h1>Xerneas</h1>
+   <form method="post" action="{% url 'addEmprunt' %}">
+        {% csrf_token %}
+        <label>Date Emprunt</label>
+        <input type="date" name="dateEmprunt" required autofocus>
+        <label>Date Retour</label>
+        <input type="date" name="dateRetour" required>
+        <label>Livre Emporté</label>
+        <input type="text" name="livre" required>
+        <button type="submit">Emprunter</button>
+   </form>
+   <br>
+   <table>
+        <tr>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date Emprunt</th>
+                    <th>Date Retour</th>
+                    <th>Livre Emprunté</th>
+                </tr>
+            </thead>
+            <tbody>
+                 {% for e in emprunt %}
+                    <tr>
+                        <td>{{e.id}}</td>
+                        <td>{{e.dateEmprunt}}</td>
+                        <td>{{e.dateRetour}}</td>
+                        <td>{{e.livre}}</td>
+                        <td>
+                            <a href="{% url 'deleteEmprunt' e.id %}" class="btn btn-sm btn-danger">Delete Emprunt</a>
+                            <a href="{% url 'modifEmprunt' e.id %}" class="btn btn-sm btn-primary">Update Emprunt</a>
+                        </td>
+                    </tr>
+                 {% endfor %}
+            </tbody>
+        </tr>
+    </table>
+
+{% endblock %}

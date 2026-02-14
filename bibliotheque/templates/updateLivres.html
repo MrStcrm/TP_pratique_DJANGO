@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block content %}
+<form method="post" action="{% url 'modifierLivres' %}">
+        {% csrf_token %}
+        <input type="hidden" value="{{l.id}}" name="id">
+         <label>Titre</label>
+        <input type="text" name="titre" value="{{l.titre}}" required autofocus>
+        <label>Nom de l'auteur</label>
+        <input type="text" name="auteur" value="{{l.auteur}}" required>
+        <label>N°ISBN</label>
+        <input type="text" placeholder="Suite de 13 chiffres" value="{{l.isbn}}" name="isbn" required>
+        <button type="submit">Modifier</button>
+</form>
+{% endblock %}

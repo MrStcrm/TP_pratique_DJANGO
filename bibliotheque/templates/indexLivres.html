@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+{% block content %}
+{% load static %}
+   <h1>Xerneas</h1>
+   <form method="post" action="{% url 'addLivres' %}">
+        {% csrf_token %}
+        <label>Titre</label>
+        <input type="text" name="titre" required autofocus>
+        <label>Nom de l'auteur</label>
+        <input type="text" name="auteur" required>
+        <label>N°ISBN</label>
+        <input type="text" placeholder="Suite de 13 chiffres" name="isbn" required>
+        <button type="submit">Ajouter</button>
+   </form>
+   <br>
+   <table>
+        <tr>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titre</th>
+                    <th>Nom de l'auteur</th>
+                    <th>N°ISBN</th>
+                </tr>
+            </thead>
+            <tbody>
+                 {% for l in livres %}
+                    <tr>
+                        <td>{{l.id}}</td>
+                        <td>{{l.titre}}</td>
+                        <td>{{l.auteur}}</td>
+                        <td>{{l.isbn}}</td>
+                        <td>
+                            <a href="{% url 'deleteLivres' l.id %}" class="btn btn-sm btn-danger">Delete</a>
+                            <a href="{% url 'modifLivres' l.id %}" class="btn btn-sm btn-primary">Update</a>
+                        </td>
+                    </tr>
+                 {% endfor %}
+            </tbody>
+        </tr>
+    </table>
+
+{% endblock %}

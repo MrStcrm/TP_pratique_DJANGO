@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block content %}
+<form method="post" action="{% url 'modifierEmprunt' %}">
+        {% csrf_token %}
+        <input type="hidden" value="{{e.id}}" name="id">
+        <label>Date Emprunt</label>
+        <input type="date" name="dateEmprunt" value="{{e.dateEmprunt}}" required autofocus>
+        <label>Date Retour</label>
+        <input type="date" name="dateRetour" value="{{e.dateRetour}}" required>
+        <label>Livre Emprunté</label>
+        <input type="text" name="livre" value="{{e.livre}}" required>
+        <button type="submit">Modifier Emprunter</button>
+</form>
+{% endblock %}
